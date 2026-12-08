@@ -741,7 +741,8 @@ workflow:
         task: apply_color_map
         partial:
           input_column_name: percentile
-          colormap: RdYlGn_r
+          # Colours follow class order (low to high) since ecoscope 2.43.1, so 50% is red.
+          colormap: RdYlGn
           output_column_name: percentile_colormap
         mapvalues:
           argnames: df
