@@ -186,35 +186,6 @@
       "type": "object",
       "title": "Trajectory Segment Filter"
     },
-    "map_subject_sex": {
-      "additionalProperties": false,
-      "properties": {
-        "output_column_name": {
-          "default": null,
-          "description": "Write the mapped values to this column instead of replacing column_name.",
-          "title": "Output Column Name",
-          "type": "string"
-        }
-      },
-      "required": [],
-      "type": "object",
-      "title": "Map Subject Sex Values"
-    },
-    "classify_traj_speed": {
-      "additionalProperties": false,
-      "properties": {
-        "no_data_label": {
-          "default": null,
-          "description": "Class for rows with no value, e.g. 'Unvisited' for grid cells nobody patrolled. Leave empty to leave those rows unclassified.",
-          "ecoscope:advanced": true,
-          "title": "No Data Label",
-          "type": "string"
-        }
-      },
-      "required": [],
-      "type": "object",
-      "title": "Classify Trajectories By Speed"
-    },
     "base_map_defs": {
       "additionalProperties": false,
       "properties": {
@@ -408,64 +379,6 @@
       "required": [],
       "title": "Map Base Layers"
     },
-    "colormap_traj_speed": {
-      "additionalProperties": false,
-      "properties": {
-        "no_data_value": {
-          "default": null,
-          "description": "A value marking rows with no data, e.g. the classification's no-data label. It is left out of the colour ramp and gets the no-data colour.",
-          "ecoscope:advanced": true,
-          "title": "No Data Value",
-          "type": "string"
-        },
-        "no_data_color": {
-          "default": null,
-          "description": "Hex colour for the no-data value, e.g. '#bdbdbd'. Leave empty for transparent.",
-          "ecoscope:advanced": true,
-          "title": "No Data Color",
-          "type": "string"
-        }
-      },
-      "required": [],
-      "type": "object",
-      "title": "Apply Color to Trajectories By Speed"
-    },
-    "night_day_to_string": {
-      "additionalProperties": false,
-      "properties": {
-        "skip_missing": {
-          "default": false,
-          "description": "Skip listed columns that aren't in the table instead of failing.",
-          "title": "Skip Missing",
-          "type": "boolean"
-        }
-      },
-      "required": [],
-      "type": "object",
-      "title": "Cast Night/Day Column"
-    },
-    "colormap_traj_night": {
-      "additionalProperties": false,
-      "properties": {
-        "no_data_value": {
-          "default": null,
-          "description": "A value marking rows with no data, e.g. the classification's no-data label. It is left out of the colour ramp and gets the no-data colour.",
-          "ecoscope:advanced": true,
-          "title": "No Data Value",
-          "type": "string"
-        },
-        "no_data_color": {
-          "default": null,
-          "description": "Hex colour for the no-data value, e.g. '#bdbdbd'. Leave empty for transparent.",
-          "ecoscope:advanced": true,
-          "title": "No Data Color",
-          "type": "string"
-        }
-      },
-      "required": [],
-      "type": "object",
-      "title": "Apply Color to Trajectories By Day/Night"
-    },
     "Time Density Map": {
       "type": "object",
       "description": "These settings show a grid-based heatmap showing where subjects spent the most time.",
@@ -553,62 +466,8 @@
           "type": "object",
           "required": [],
           "title": ""
-        },
-        "percentile_col_to_string": {
-          "additionalProperties": false,
-          "properties": {
-            "skip_missing": {
-              "default": false,
-              "description": "Skip listed columns that aren't in the table instead of failing.",
-              "title": "Skip Missing",
-              "type": "boolean"
-            }
-          },
-          "required": [],
-          "type": "object",
-          "title": "Cast Percentile Column"
-        },
-        "td_colormap": {
-          "additionalProperties": false,
-          "properties": {
-            "no_data_value": {
-              "default": null,
-              "description": "A value marking rows with no data, e.g. the classification's no-data label. It is left out of the colour ramp and gets the no-data colour.",
-              "ecoscope:advanced": true,
-              "title": "No Data Value",
-              "type": "string"
-            },
-            "no_data_color": {
-              "default": null,
-              "description": "Hex colour for the no-data value, e.g. '#bdbdbd'. Leave empty for transparent.",
-              "ecoscope:advanced": true,
-              "title": "No Data Color",
-              "type": "string"
-            }
-          },
-          "required": [],
-          "type": "object",
-          "title": "Time Density Colormap"
         }
       }
-    },
-    "nsd_chart": {
-      "additionalProperties": false,
-      "properties": {
-        "output_type": {
-          "default": "html",
-          "description": "Whether to return rendered HTML or a Plotly figure JSON spec.",
-          "enum": [
-            "html",
-            "json"
-          ],
-          "title": "Output Type",
-          "type": "string"
-        }
-      },
-      "required": [],
-      "type": "object",
-      "title": "Draw NSD Scatter Chart"
     }
   },
   "$defs": {
@@ -869,24 +728,7 @@
         "trajectory_segment_filter_overrides"
       ]
     },
-    "colormap_traj_speed": {
-      "ui:order": [
-        "no_data_value",
-        "no_data_color"
-      ]
-    },
-    "colormap_traj_night": {
-      "ui:order": [
-        "no_data_value",
-        "no_data_color"
-      ]
-    },
     "Time Density Map": {
-      "ui:order": [
-        "set_etd_args",
-        "percentile_col_to_string",
-        "td_colormap"
-      ],
       "set_etd_args": {
         "ui:order": [
           "opacity",
@@ -895,12 +737,6 @@
           "max_speed_factor",
           "expansion_factor",
           "percentiles"
-        ]
-      },
-      "td_colormap": {
-        "ui:order": [
-          "no_data_value",
-          "no_data_color"
         ]
       },
       "td": {
@@ -937,14 +773,8 @@
       "Subject Group",
       "groupers",
       "subject_traj",
-      "map_subject_sex",
-      "classify_traj_speed",
       "base_map_defs",
-      "colormap_traj_speed",
-      "night_day_to_string",
-      "colormap_traj_night",
-      "Time Density Map",
-      "nsd_chart"
+      "Time Density Map"
     ],
     "groupers": {
       "groupers": {

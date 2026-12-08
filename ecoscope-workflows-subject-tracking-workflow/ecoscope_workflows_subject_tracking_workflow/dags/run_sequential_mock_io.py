@@ -527,6 +527,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             value_map={"male": "male", "female": "female"},
             missing_values="replace",
             replacement="unknown",
+            output_column_name=None,
             **(params.get("map_subject_sex") or {}),
         )
         .call()
@@ -557,6 +558,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
                 "label_decimals": 1,
                 "label_suffix": " km/h",
             },
+            no_data_label=None,
             **(params.get("classify_traj_speed") or {}),
         )
         .call()
@@ -719,6 +721,8 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             input_column_name="speed_bins",
             output_column_name="speed_bins_colormap",
             colormap=["#1a9850", "#91cf60", "#d9ef8b", "#fee08b", "#fc8d59", "#d73027"],
+            no_data_color=None,
+            no_data_value=None,
             **(params.get("colormap_traj_speed") or {}),
         )
         .mapvalues(argnames=["df"], argvalues=sort_traj_speed)
@@ -948,7 +952,9 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         )
         .with_tracing()
         .partial(
-            columns=["extra__is_night"], **(params.get("night_day_to_string") or {})
+            columns=["extra__is_night"],
+            skip_missing=False,
+            **(params.get("night_day_to_string") or {}),
         )
         .mapvalues(argnames=["df"], argvalues=sort_traj_night_day)
     )
@@ -972,6 +978,8 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             colormap={"True": "#292965", "False": "#e7a553"},
             input_column_name="extra__is_night",
             output_column_name="is_night_colors",
+            no_data_color=None,
+            no_data_value=None,
             **(params.get("colormap_traj_night") or {}),
         )
         .mapvalues(argnames=["df"], argvalues=night_day_to_string)
@@ -1683,7 +1691,9 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         )
         .with_tracing()
         .partial(
-            columns=["percentile"], **(params.get("percentile_col_to_string") or {})
+            columns=["percentile"],
+            skip_missing=False,
+            **(params.get("percentile_col_to_string") or {}),
         )
         .mapvalues(argnames=["df"], argvalues=td)
     )
@@ -1707,6 +1717,8 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             input_column_name="percentile",
             colormap="RdYlGn",
             output_column_name="percentile_colormap",
+            no_data_color=None,
+            no_data_value=None,
             **(params.get("td_colormap") or {}),
         )
         .mapvalues(argnames=["df"], argvalues=percentile_col_to_string)
@@ -1982,6 +1994,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             ],
             tickformat="%b-%Y",
             widget_id=set_nsd_chart_title,
+            output_type="html",
             **(params.get("nsd_chart") or {}),
         )
         .mapvalues(argnames=["dataframe"], argvalues=nsd_rename_display_columns)

@@ -216,6 +216,7 @@ workflow:
         female: female
       missing_values: replace
       replacement: unknown
+      output_column_name: null
   - name: Classify Trajectories By Speed
     id: classify_traj_speed
     task: apply_classification
@@ -230,6 +231,7 @@ workflow:
         label_ranges: true
         label_decimals: 1
         label_suffix: ' km/h'
+      no_data_label: null
   - name: Set Trajectory Map Title
     id: set_traj_map_title
     task: set_string_var
@@ -282,6 +284,8 @@ workflow:
         - '#fee08b'
         - '#fc8d59'
         - '#d73027'
+      no_data_color: null
+      no_data_value: null
     mapvalues:
       argnames: df
       argvalues: ${{ workflow.sort_traj_speed.return }}
@@ -404,6 +408,7 @@ workflow:
     partial:
       columns:
         - extra__is_night
+      skip_missing: false
     mapvalues:
       argnames: df
       argvalues: ${{ workflow.sort_traj_night_day.return }}
@@ -416,6 +421,8 @@ workflow:
         "False": '#e7a553'  # day
       input_column_name: extra__is_night
       output_column_name: is_night_colors
+      no_data_color: null
+      no_data_value: null
     mapvalues:
       argnames: df
       argvalues: ${{ workflow.night_day_to_string.return }}
@@ -741,6 +748,7 @@ workflow:
         partial:
           columns:
             - percentile
+          skip_missing: false
         mapvalues:
           argnames: df
           argvalues: ${{ workflow.td.return }}
@@ -752,6 +760,8 @@ workflow:
           # Colours follow class order (low to high) since ecoscope 2.43.1, so 50% is red.
           colormap: RdYlGn
           output_column_name: percentile_colormap
+          no_data_color: null
+          no_data_value: null
         mapvalues:
           argnames: df
           argvalues: ${{ workflow.percentile_col_to_string.return }}
@@ -902,6 +912,7 @@ workflow:
           color_column: null
       tickformat: '%b-%Y'
       widget_id: ${{ workflow.set_nsd_chart_title.return }}
+      output_type: "html"
     mapvalues:
       argnames: dataframe
       argvalues: ${{ workflow.nsd_rename_display_columns.return }}
