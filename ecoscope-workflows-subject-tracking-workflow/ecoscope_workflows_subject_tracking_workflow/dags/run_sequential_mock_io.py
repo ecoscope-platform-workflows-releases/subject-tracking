@@ -1705,7 +1705,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .with_tracing()
         .partial(
             input_column_name="percentile",
-            colormap="RdYlGn_r",
+            colormap="RdYlGn",
             output_column_name="percentile_colormap",
             **(params.get("td_colormap") or {}),
         )
